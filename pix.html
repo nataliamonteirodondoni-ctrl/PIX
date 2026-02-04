@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pagamento Pix</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f7f7f7;
+    }
+    button {
+      background: #00c853;
+      color: #fff;
+      border: none;
+      padding: 16px 24px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Pagamento via Pix</h2>
+  <p>Clique no botão abaixo para copiar o código Pix</p>
+
+  <button onclick="copiarPix()">Copiar Pix</button>
+
+  <p id="msg"></p>
+
+  <script>
+    function copiarPix() {
+      const params = new URLSearchParams(window.location.search);
+      const pix = params.get("code");
+
+      if (!pix) {
+        document.getElementById("msg").innerText = "Código Pix não encontrado.";
+        return;
+      }
+
+      navigator.clipboard.writeText(pix).then(() => {
+        document.getElementById("msg").innerText = "Pix copiado com sucesso ✅";
+      });
+    }
+  </script>
+
+</body>
+</html>
